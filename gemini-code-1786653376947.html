@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TubeMagic | Automate Your YouTube Growth</title>
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .highlight {
+            color: #ff0000;
+        }
+
+        /* Header / Nav */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #272727;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 20px;
+            background-color: #ff0000;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-left: 8px solid white;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #aaaaaa;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Video Interface UI */
+        .video-player-ui {
+            background: #000000;
+            border: 1px solid #272727;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            margin-bottom: 60px;
+        }
+
+        .video-screen {
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(45deg, #1a1a1a, #0f0f0f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .play-button-large {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+        }
+
+        .play-button-large:hover {
+            transform: scale(1.1);
+        }
+
+        .play-button-large::after {
+            content: '';
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 25px solid white;
+            margin-left: 8px;
+        }
+
+        /* Timeline / Timestamp Section */
+        .controls-bar {
+            padding: 15px 20px;
+            background: #181818;
+            border-top: 1px solid #272727;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #333;
+            width: 100%;
+            border-radius: 2px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #ff0000;
+            width: 100%;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: -4px;
+            width: 12px;
+            height: 12px;
+            background: #ff0000;
+            border-radius: 50%;
+        }
+
+        .timestamps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .timestamp-card {
+            background: #272727;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .timestamp-card:hover {
+            background: #333333;
+            border-left: 3px solid #ff0000;
+        }
+
+        .time-badge {
+            display: inline-block;
+            background: #000;
+            color: #3ea6ff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-family: monospace;
+        }
+
+        .timestamp-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .timestamp-desc {
+            font-size: 13px;
+            color: #aaaaaa;
+        }
+
+        /* Call to Action */
+        .cta-section {
+            text-align: center;
+            padding: 60px 0;
+            background: radial-gradient(circle at center, #1a0000 0%, #0f0f0f 70%);
+            border-top: 1px solid #272727;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #ff0000;
+            color: #ffffff;
+            padding: 18px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+        }
+
+        .guarantee {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #888888;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #272727;
+            font-size: 12px;
+            color: #666666;
+        }
+
+        footer a {
+            color: #666666;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: #aaaaaa;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .timestamps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                TubeMagic
+            </div>
+        </div>
+    </header>
+
+    <section class="hero container">
+        <h1>The Ultimate AI Workspace for <br><span class="highlight">YouTube Creators</span></h1>
+        <p>Stop staring at a blank screen. Generate ideas, write flawless scripts, and optimize your videos for the YouTube algorithm in seconds.</p>
+        
+        <div class="video-player-ui">
+            <div class="video-screen">
+                <!-- Affiliate Link in Play Button -->
+                <a href="https://tubemagic.com/ds#aff=luisop28041278" class="play-button-large"></a>
+            </div>
+            
+            <div class="controls-bar">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                
+                <h3 style="font-size: 14px; margin-bottom: 10px; color: #fff;">Features Timeline:</h3>
+                
+                <div class="timestamps-grid">
+                    <!-- Feature 1 -->
+                    <div class="timestamp-card">
+                        <div class="time-badge">0:00</div>
+                        <div class="timestamp-title">Unlimited Video Ideas</div>
+                        <div class="timestamp-desc">Never run out of content. AI finds trending topics in your specific niche.</div>
+                    </div>
+                    
+                    <!-- Feature 2 -->
+                    <div class="timestamp-card">
+                        <div class="time-badge">1:24</div>
+                        <div class="timestamp-title">AI Script Writer</div>
+                        <div class="timestamp-desc">Generate high-retention scripts tailored to your unique voice and style.</div>
+                    </div>
+                    
+                    <!-- Feature 3 -->
+                    <div class="timestamp-card">
+                        <div class="time-badge">3:45</div>
+                        <div class="timestamp-title">SEO & Metadata</div>
+                        <div class="timestamp-desc">Instantly create perfect Titles, Descriptions, and Tags to rank higher.</div>
+                    </div>
+                    
+                    <!-- Feature 4 -->
+                    <div class="timestamp-card">
+                        <div class="time-badge">5:10</div>
+                        <div class="timestamp-title">Community Growth</div>
+                        <div class="timestamp-desc">Automate your community tab posts and engage your audience daily.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 style="font-size: 32px; margin-bottom: 25px;">Ready to scale your channel?</h2>
+            <!-- Main CTA with Affiliate Link -->
+            <a href="https://tubemagic.com/ds#aff=luisop28041278" class="cta-button">Get Official Access Now</a>
+            <div class="guarantee">
+                🔒 Secure Checkout &bull; 100% Risk-Free
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>This site is not a part of the YouTube website or Google Inc. Additionally, This site is NOT endorsed by YouTube in any way.</p>
+            <p style="margin-top: 10px;">
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a> | 
+                <a href="#">Contact</a>
+            </p>
+            <p style="margin-top: 10px;">&copy; 2026 TubeMagic Authorized Partner.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
